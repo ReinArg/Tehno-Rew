@@ -486,3 +486,9 @@ a{color:inherit;text-decoration:none}
   .window-nw,.window-sw{left:calc(50% - 185px)}
   .window-ne,.window-se{right:calc(50% - 185px)}
 }
+
+
+/* Central map point: suppress the redundant floating projection label */
+.map-center-mark .center-projection{
+  display:none;
+}
