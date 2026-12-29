@@ -568,3 +568,8 @@ a{color:inherit;text-decoration:none}
   }
   .map-point-panel h2{font-size:21px}
 }
+
+.map-canvas.has-open-panel .point-projection{
+  opacity:0 !important;
+  visibility:hidden !important;
+}
