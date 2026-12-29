@@ -134,11 +134,13 @@
         panelTitle.textContent = point.dataset.title || "Без названия";
         panelDescription.textContent = point.dataset.description || "Для этой точки пока нет описания.";
         panel.classList.add("is-visible");
+        canvas.classList.add("has-open-panel");
         panel.setAttribute("aria-hidden", "false");
       }
 
       function closePointPanel() {
         panel.classList.remove("is-visible");
+        canvas.classList.remove("has-open-panel");
         panel.setAttribute("aria-hidden", "true");
       }
 
