@@ -483,11 +483,3 @@ a{color:inherit;text-decoration:none}
 .map-point-panel-close{position:absolute;top:17px;right:18px;width:29px;height:29px;padding:0;border:1px solid rgba(204,151,82,.25);border-radius:8px;background:rgba(255,255,255,.015);color:#cba77b;font:normal 20px/1 Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .map-point-panel-close:hover{border-color:rgba(230,161,95,.7);background:rgba(219,151,83,.1);color:#f3bd83}
 .map-canvas.has-open-panel .point-projection{opacity:0!important;visibility:hidden!important}
-
-
-
-
-/* Site-wide scale: enlarge every page and every interface element together */
-@media(min-width:761px){
-  html{zoom:2}
-}
