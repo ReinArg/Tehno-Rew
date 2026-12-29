@@ -251,7 +251,7 @@ a{color:inherit;text-decoration:none}
 .map-mapmark{position:absolute;width:7px;height:7px;border-radius:50%;background:#d5b97c;box-shadow:0 0 14px rgba(213,185,124,.8)}
 .map-mark-a{left:31%;top:34%}.map-mark-b{left:68%;top:28%}.map-mark-c{left:61%;top:70%}.map-mark-d{left:39%;top:66%}
 .map-center-mark{position:absolute;left:50%;top:50%;width:38px;height:38px;border:1px solid rgba(213,185,124,.6);border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 0 22px rgba(213,185,124,.1)}
-.map-center-mark span{width:5px;height:5px;border-radius:50%;background:#e0c995;box-shadow:0 0 12px #d5b97c}
+.map-center-mark > .center-core{width:5px;height:5px;border-radius:50%;background:#e0c995;box-shadow:0 0 12px #d5b97c}
 .map-coordinate{position:absolute;color:rgba(190,166,116,.5);font-size:8px;letter-spacing:2px}
 .map-coordinate-a{left:30px;top:28px}.map-coordinate-b{right:30px;bottom:28px}
 .map-page-foot{display:flex;justify-content:space-between;padding-top:17px;color:#817d72;font-size:8px;letter-spacing:2.5px}
@@ -388,10 +388,17 @@ a{color:inherit;text-decoration:none}
   width:5px;height:5px;border-radius:50%;background:#f1dba8;
   box-shadow:0 0 13px #f0d69b
 }
-.map-center-mark .center-projection{
-  left:30px;top:-17px;width:250px;transform-origin:top left
+/* Central point callout opens to the right, using the shared point projection styling. */
+.map-center-mark > .point-projection{
+  left:23px;
+  right:auto;
+  top:-13px;
+  transform-origin:top left;
+  text-align:left;
+  border-left:1px solid rgba(226,197,135,.85);
+  border-right:0;
+  background:linear-gradient(90deg,rgba(18,19,19,.9),rgba(18,19,19,.58),transparent);
 }
-.map-center-mark.is-active .center-projection{transform:scale(.58) translate(0,0)}
 .map-zoom-caption{
   position:absolute;z-index:8;left:50%;bottom:27px;transform:translateX(-50%);
   display:flex;align-items:center;gap:12px;white-space:nowrap;
@@ -487,188 +494,3 @@ a{color:inherit;text-decoration:none}
   .window-ne,.window-se{right:calc(50% - 185px)}
 }
 
-
-/* Central map point: suppress the redundant floating projection label */
-.map-center-mark .center-projection{
-  display:none;
-}
-
-
-/* Restore the central point information card, positioned clear of the map heading */
-.map-center-mark .center-projection{
-  display:flex;
-  left:30px;
-  right:auto;
-  top:24px;
-  width:250px;
-  transform-origin:top left;
-  z-index:6;
-}
-@media(max-width:700px){
-  .map-center-mark .center-projection{
-    left:22px;
-    top:22px;
-    width:185px;
-  }
-}
-
-
-/* Central node card: fixed desktop geometry, independent of marker sizing */
-.map-center-mark .center-projection{
-  position:absolute;
-  left:30px;
-  right:auto;
-  top:24px;
-  display:flex;
-  flex:0 0 270px;
-  flex-direction:column;
-  align-items:flex-start;
-  box-sizing:border-box;
-  width:270px !important;
-  min-width:270px;
-  max-width:none;
-  height:auto;
-  min-height:0;
-  padding:13px 16px 14px;
-  gap:6px;
-  overflow:visible;
-  border:1px solid rgba(190,166,116,.3);
-  border-left:2px solid rgba(226,197,135,.9);
-  border-radius:0 !important;
-  background:rgba(17,18,19,.96);
-  text-align:left;
-  white-space:normal;
-  transform:scale(.42) translate(0,0) !important;
-  transform-origin:top left;
-  z-index:8;
-}
-.map-center-mark .center-projection:before{
-  left:-2px;
-  right:auto;
-  top:0;
-  width:2px;
-  height:100%;
-}
-.map-center-mark .center-projection .projection-kicker,
-.map-center-mark .center-projection strong,
-.map-center-mark .center-projection span:last-child{
-  display:block;
-  width:100%;
-  max-width:none;
-  white-space:normal;
-}
-.map-center-mark .center-projection strong{
-  font-size:17px;
-  line-height:1.25;
-}
-.map-center-mark .center-projection span:last-child{
-  font-size:10px;
-  line-height:1.55;
-}
-
-
-/* Central node projection: use the same compact callout design as every map point */
-.map-center-mark .center-projection{
-  position:absolute;
-  left:23px;
-  right:auto;
-  top:-13px;
-  display:flex;
-  flex-direction:column;
-  align-items:stretch;
-  gap:5px;
-  box-sizing:content-box;
-  width:220px;
-  min-width:0;
-  max-width:220px;
-  height:auto;
-  min-height:0;
-  padding:10px 13px 11px;
-  overflow:visible;
-  border:0;
-  border-left:1px solid rgba(226,197,135,.85);
-  border-radius:0;
-  background:linear-gradient(90deg,rgba(18,19,19,.9),rgba(18,19,19,.58),transparent);
-  color:#d8d0bd;
-  text-align:left;
-  white-space:normal;
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-  transform:scale(.58) translate(-10px,5px);
-  transform-origin:top left;
-  transition:opacity .45s,visibility .45s,transform .6s cubic-bezier(.2,.75,.2,1);
-  z-index:8;
-}
-.map-center-mark .center-projection:before{
-  left:-1px;
-  right:auto;
-  top:0;
-  width:1px;
-  height:100%;
-}
-.map-center-mark.is-active .center-projection{
-  opacity:1;
-  visibility:visible;
-  transform:scale(.58) translate(0,0) !important;
-}
-.map-center-mark .center-projection .projection-kicker{
-  display:block;
-  width:auto;
-  color:#b79b64;
-  font-size:7px;
-  letter-spacing:2px;
-}
-.map-center-mark .center-projection strong{
-  display:block;
-  width:auto;
-  color:#f0e5cd;
-  font:normal 17px var(--serif);
-  line-height:normal;
-  letter-spacing:.2px;
-}
-.map-center-mark .center-projection span:last-child{
-  display:block;
-  width:auto;
-  color:#aaa69b;
-  font-size:9px;
-  line-height:1.55;
-  letter-spacing:.3px;
-}
-
-
-/* Central point must mirror the regular right-side map labels (points 02 and 04) */
-.map-center-mark .center-projection{
-  left:auto !important;
-  right:23px !important;
-  top:-13px !important;
-  width:220px !important;
-  min-width:220px !important;
-  max-width:220px !important;
-  padding:10px 13px 11px !important;
-  border:0 !important;
-  border-right:1px solid rgba(226,197,135,.85) !important;
-  border-left:0 !important;
-  background:linear-gradient(270deg,rgba(18,19,19,.9),rgba(18,19,19,.58),transparent) !important;
-  text-align:right !important;
-  transform-origin:top right !important;
-  transform:scale(.58) translate(10px,5px) !important;
-  flex:initial !important;
-  border-radius:0 !important;
-}
-.map-center-mark .center-projection:before{
-  left:auto !important;
-  right:-1px !important;
-  width:1px !important;
-}
-.map-center-mark.is-active .center-projection{
-  opacity:1 !important;
-  visibility:visible !important;
-  transform:scale(.58) translate(0,0) !important;
-}
-.map-center-mark .center-projection .projection-kicker,
-.map-center-mark .center-projection strong,
-.map-center-mark .center-projection span:last-child{
-  width:auto !important;
-  text-align:right !important;
-}
