@@ -471,3 +471,18 @@ a{color:inherit;text-decoration:none}
   }
   .inner-window-open{padding-top:9px}
 }
+
+
+/* Move the four section windows farther from the central gear */
+@media(min-width:761px){
+  .window-nw,.window-sw{left:calc(50% - 490px)}
+  .window-ne,.window-se{right:calc(50% - 490px)}
+}
+@media(max-width:760px){
+  .window-nw,.window-sw{left:calc(50% - 230px)}
+  .window-ne,.window-se{right:calc(50% - 230px)}
+}
+@media(max-width:390px){
+  .window-nw,.window-sw{left:calc(50% - 185px)}
+  .window-ne,.window-se{right:calc(50% - 185px)}
+}
