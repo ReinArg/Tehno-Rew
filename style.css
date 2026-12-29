@@ -221,7 +221,7 @@ a{color:inherit;text-decoration:none}
 .map-page-head h1{font:normal clamp(30px,4vw,48px) var(--serif);color:#e2d9c6;margin:12px 0 8px}
 .map-page-head p{font-size:11px;letter-spacing:1px;color:#92918a;margin:0}
 .map-canvas{
-  position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:430px;
+  position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:680px;
   border:1px solid rgba(190,166,116,.2);
   background:
     radial-gradient(ellipse at 50% 48%,rgba(177,149,92,.13),transparent 42%),
