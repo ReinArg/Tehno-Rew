@@ -78,6 +78,12 @@
         <div class="map-coordinate map-coordinate-a">N — 01</div>
         <div class="map-coordinate map-coordinate-b">E — 04</div>
       </div>
+      <aside class="map-point-panel" id="map-point-panel" role="dialog" aria-modal="false" aria-labelledby="map-panel-title" aria-hidden="true">
+        <button class="map-point-panel-close" id="map-panel-close" type="button" aria-label="Закрыть окно">×</button>
+        <span class="map-point-panel-kicker" id="map-panel-kicker">MAP POINT / 00</span>
+        <h2 id="map-panel-title">Центральный узел</h2>
+        <p id="map-panel-description">Главная точка и ключевые связи раздела.</p>
+      </aside>
       <div class="map-zoom-caption" id="map-zoom-caption" aria-live="polite">
         <span>НАВЕДИТЕ КУРСОР НА УЗЕЛ</span>
         <i></i>
@@ -102,6 +108,11 @@
       const points = [...canvas.querySelectorAll(".map-mapmark")];
       const caption = document.getElementById("map-zoom-caption");
       let activePoint = null;
+      const panel = document.getElementById("map-point-panel");
+      const panelKicker = document.getElementById("map-panel-kicker");
+      const panelTitle = document.getElementById("map-panel-title");
+      const panelDescription = document.getElementById("map-panel-description");
+      const panelClose = document.getElementById("map-panel-close");
 
       function activatePoint(point) {
         activePoint = point;
@@ -117,6 +128,20 @@
         point.setAttribute("aria-pressed", "true");
       }
 
+      function openPointPanel(point) {
+        activatePoint(point);
+        panelKicker.textContent = (point.dataset.point === "00" ? "CENTRAL NODE" : "MAP POINT") + " / " + point.dataset.point;
+        panelTitle.textContent = point.dataset.title || "Без названия";
+        panelDescription.textContent = point.dataset.description || "Для этой точки пока нет описания.";
+        panel.classList.add("is-visible");
+        panel.setAttribute("aria-hidden", "false");
+      }
+
+      function closePointPanel() {
+        panel.classList.remove("is-visible");
+        panel.setAttribute("aria-hidden", "true");
+      }
+
       function resetMap() {
         if (!activePoint) return;
         activePoint.setAttribute("aria-pressed", "false");
@@ -129,29 +154,46 @@
       points.forEach(point => {
         point.setAttribute("aria-pressed", "false");
         point.addEventListener("pointerenter", event => {
-          if (event.pointerType === "touch") return;
+          if (event.pointerType === "touch" || panel.classList.contains("is-visible")) return;
           activatePoint(point);
         });
         point.addEventListener("pointerleave", () => {
-          if (activePoint === point) resetMap();
+          if (activePoint === point && !panel.classList.contains("is-visible")) resetMap();
         });
-        point.addEventListener("focus", () => activatePoint(point));
+        point.addEventListener("focus", () => {
+          if (!panel.classList.contains("is-visible")) activatePoint(point);
+        });
         point.addEventListener("blur", () => {
-          if (activePoint === point) resetMap();
+          if (activePoint === point && !panel.classList.contains("is-visible")) resetMap();
         });
-        point.addEventListener("click", event => event.preventDefault());
+        point.addEventListener("click", event => {
+          event.preventDefault();
+          event.stopPropagation();
+          openPointPanel(point);
+        });
         point.addEventListener("keydown", event => {
-          if (event.key === "Escape") resetMap();
+          if (event.key === "Escape") {
+            closePointPanel();
+            resetMap();
+          }
         });
       });
 
+      panelClose.addEventListener("click", () => {
+        closePointPanel();
+        resetMap();
+      });
+
       canvas.addEventListener("pointerleave", () => {
-        if (activePoint) resetMap();
+        if (activePoint && !panel.classList.contains("is-visible")) resetMap();
       });
+
       document.addEventListener("keydown", event => {
-        if (event.key === "Escape") resetMap();
-      });
-    })();
+        if (event.key === "Escape" && panel.classList.contains("is-visible")) {
+          closePointPanel();
+          resetMap();
+        }
+      });    })();
   </script>
 </body>
 </html>
