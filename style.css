@@ -426,3 +426,23 @@ a{color:inherit;text-decoration:none}
 
 /* Section item cards: narrower, centered layout */
 .content-grid{max-width:900px}
+
+
+/* Layout refinement: taller main section windows and compact inner items */
+.nav-window{
+  height:190px;
+}
+.inner-window-link{
+  width:min(100%,390px);
+  justify-self:center;
+  padding:18px 12px;
+}
+.inner-window-link h2{margin-left:0;margin-right:0}
+.inner-window-link p{margin-left:0;margin-right:0}
+@media(max-width:760px){
+  .nav-window{height:150px}
+  .inner-window-link{
+    width:min(100%,390px);
+    padding:15px 11px;
+  }
+}
