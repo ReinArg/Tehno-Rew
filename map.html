@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111214">
+  <title>Карта — Navion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="map-screen">
+  <div class="crack-layer" aria-hidden="true">
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="fracture" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#c5a66b" stop-opacity=".04"/>
+          <stop offset=".5" stop-color="#d8bd83" stop-opacity=".65"/>
+          <stop offset="1" stop-color="#c5a66b" stop-opacity=".03"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g fill="none" stroke="url(#fracture)" stroke-width="1.1" filter="url(#glow)">
+        <path d="M0 180 L180 230 236 210 310 294 390 310 445 390 510 405 560 480 M236 210 L220 130 260 82 250 0 M1600 140 L1450 205 1380 190 1300 270 1230 290 1180 365 1110 390 M1380 190 L1400 110 1360 50"/>
+        <path d="M0 800 L140 760 220 790 300 720 380 730 450 650 530 630 M220 790 L205 880 160 930 M1600 760 L1470 720 1400 750 1320 680 1240 690 1170 610 1100 590 M1400 750 L1420 850 1480 900"/>
+        <path d="M760 0 L790 110 770 180 840 250 820 330 M920 1000 L890 890 920 820 860 750 875 670"/>
+      </g>
+    </svg>
+  </div>
+  <a class="back-link map-back" href="javascript:history.back()">← НАЗАД</a>
+  <main class="map-page-shell">
+    <header class="map-page-head">
+      <span class="page-kicker" id="map-kicker">NAVION / MAP</span>
+      <h1 id="map-title">Материалы</h1>
+      <p>Общая карта раздела</p>
+    </header>
+    <section class="map-canvas" id="map-canvas" aria-label="Интерактивная карта">
+      <div class="map-world" id="map-world">
+        <div class="map-canvas-grid"></div>
+        <div class="map-landform map-landform-a"></div>
+        <div class="map-landform map-landform-b"></div>
+        <div class="map-landform map-landform-c"></div>
+        <div class="map-landform map-landform-d"></div>
+        <div class="map-route map-route-a"></div>
+        <div class="map-route map-route-b"></div>
+
+
+        <button class="map-mapmark map-mark-a" type="button" aria-label="Точка 01"
+          data-point="01" data-title="Узел наблюдения"
+          data-description="Отмеченная область карты. Здесь позднее можно разместить описание объекта, события или места.">
+          <span class="point-index">01</span>
+          <span class="point-projection"><span class="projection-kicker">MAP POINT / 01</span><strong>Узел наблюдения</strong><span>Отмеченная область карты.</span></span>
+        </button>
+        <button class="map-mapmark map-mark-b" type="button" aria-label="Точка 02"
+          data-point="02" data-title="Архивная отметка"
+          data-description="Самостоятельная точка раздела. Её назначение и содержание можно будет задать отдельно.">
+          <span class="point-index">02</span>
+          <span class="point-projection"><span class="projection-kicker">MAP POINT / 02</span><strong>Архивная отметка</strong><span>Самостоятельная точка раздела.</span></span>
+        </button>
+        <button class="map-mapmark map-mark-c" type="button" aria-label="Точка 03"
+          data-point="03" data-title="Связующий маршрут"
+          data-description="Метка, которая может обозначать путь, связь между объектами или отдельную запись.">
+          <span class="point-index">03</span>
+          <span class="point-projection"><span class="projection-kicker">MAP POINT / 03</span><strong>Связующий маршрут</strong><span>Путь или связь между объектами.</span></span>
+        </button>
+        <button class="map-mapmark map-mark-d" type="button" aria-label="Точка 04"
+          data-point="04" data-title="Неизученная область"
+          data-description="Область отмечена на карте, но пока не имеет подробного описания.">
+          <span class="point-index">04</span>
+          <span class="point-projection"><span class="projection-kicker">MAP POINT / 04</span><strong>Неизученная область</strong><span>Область без подробного описания.</span></span>
+        </button>
+
+        <button class="map-center-mark map-mapmark" type="button" aria-label="Центральная точка"
+          data-point="00" data-title="Центральный узел"
+          data-description="Главная точка карты. Здесь может находиться основная информация и ключевые связи раздела.">
+          <span class="center-core"></span>
+          <span class="point-projection center-projection"><span class="projection-kicker">CENTRAL NODE / 00</span><strong>Центральный узел</strong><span>Главная точка и ключевые связи раздела.</span></span>
+        </button>
+
+        <div class="map-coordinate map-coordinate-a">N — 01</div>
+        <div class="map-coordinate map-coordinate-b">E — 04</div>
+      </div>
+      <div class="map-zoom-caption" id="map-zoom-caption" aria-live="polite">
+        <span>НАВЕДИТЕ КУРСОР НА УЗЕЛ</span>
+        <i></i>
+        <span>АВТОМАТИЧЕСКОЕ ПРИБЛИЖЕНИЕ</span>
+      </div>
+    </section>
+    <footer class="map-page-foot"><span>PRIVATE ARCHIVE</span><span id="map-index">01 / 01</span></footer>
+  </main>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const section = params.get("section") || "01";
+      const item = params.get("item") || "02";
+      const names = {"01":"Описание","02":"Материалы","03":"Дополнительная информация","04":"Заметки"};
+      const name = names[item] || "Материалы";
+      document.title = name + " — Navion";
+      document.getElementById("map-title").textContent = name;
+      document.getElementById("map-kicker").textContent = "NAVION / SECTION " + section;
+      document.getElementById("map-index").textContent = section + " / " + item;
+
+      const canvas = document.getElementById("map-canvas");
+      const points = [...canvas.querySelectorAll(".map-mapmark")];
+      const caption = document.getElementById("map-zoom-caption");
+      let activePoint = null;
+
+      function activatePoint(point) {
+        activePoint = point;
+        const canvasRect = canvas.getBoundingClientRect();
+        const pointRect = point.getBoundingClientRect();
+        const x = pointRect.left + pointRect.width / 2 - canvasRect.left;
+        const y = pointRect.top + pointRect.height / 2 - canvasRect.top;
+        canvas.style.setProperty("--zoom-x", x + "px");
+        canvas.style.setProperty("--zoom-y", y + "px");
+        canvas.classList.add("is-zoomed");
+        points.forEach(p => p.classList.toggle("is-active", p === point));
+        caption.classList.add("is-hidden");
+        point.setAttribute("aria-pressed", "true");
+      }
+
+      function resetMap() {
+        if (!activePoint) return;
+        activePoint.setAttribute("aria-pressed", "false");
+        points.forEach(p => p.classList.remove("is-active"));
+        canvas.classList.remove("is-zoomed");
+        caption.classList.remove("is-hidden");
+        activePoint = null;
+      }
+
+      points.forEach(point => {
+        point.setAttribute("aria-pressed", "false");
+        point.addEventListener("pointerenter", event => {
+          if (event.pointerType === "touch") return;
+          activatePoint(point);
+        });
+        point.addEventListener("pointerleave", () => {
+          if (activePoint === point) resetMap();
+        });
+        point.addEventListener("focus", () => activatePoint(point));
+        point.addEventListener("blur", () => {
+          if (activePoint === point) resetMap();
+        });
+        point.addEventListener("click", event => event.preventDefault());
+        point.addEventListener("keydown", event => {
+          if (event.key === "Escape") resetMap();
+        });
+      });
+
+      canvas.addEventListener("pointerleave", () => {
+        if (activePoint) resetMap();
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") resetMap();
+      });
+    })();
+  </script>
+</body>
+</html>
