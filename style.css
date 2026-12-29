@@ -490,3 +490,5 @@ html,body{overflow:hidden!important;overscroll-behavior:none}
 .map-canvas.is-zoomed .map-world{transform:scale(1)!important}
 .map-world{transition:none!important}
 
+/* One uniform 1.5x interface scale across every page */
+html{zoom:1.5}
