@@ -414,59 +414,13 @@ a{color:inherit;text-decoration:none}
 .map-world .map-coordinate{z-index:2}
 .map-mapmark .point-projection{backface-visibility:hidden}
 
-/* Section item cards: narrower, centered layout */
-.content-grid{max-width:900px}
 
-
-/* Layout refinement: taller main section windows and compact inner items */
-.nav-window{
-  height:190px;
-}
-.inner-window-link{
-  width:min(100%,390px);
-  justify-self:center;
-  padding:18px 12px;
-}
-.inner-window-link h2{margin-left:0;margin-right:0}
-.inner-window-link p{margin-left:0;margin-right:0}
-@media(max-width:760px){
-  .nav-window{height:150px}
-  .inner-window-link{
-    width:min(100%,390px);
-    padding:15px 11px;
-  }
-}
-
-
-/* Corrected proportions: section windows wider, item cards shorter */
-.nav-window{
-  width:clamp(220px,24vw,320px);
-  height:145px;
-}
-.inner-window-link{
-  min-height:145px;
-  padding:14px 12px;
-}
-.inner-window-link h2{margin-top:8px;margin-bottom:4px}
-.inner-window-link p{margin-top:0;margin-bottom:8px}
-.inner-window-open{padding-top:12px}
-@media(max-width:760px){
-  .nav-window{
-    width:clamp(155px,42vw,215px);
-    height:122px;
-  }
-  .inner-window-link{
-    min-height:130px;
-    padding:12px 11px;
-  }
-  .inner-window-open{padding-top:9px}
-}
 
 
 /* Move the four section windows farther from the central gear */
 @media(min-width:761px){
-  .window-nw,.window-sw{left:calc(50% - 490px)}
-  .window-ne,.window-se{right:calc(50% - 490px)}
+  .window-nw,.window-sw{left:calc(50% - 430px)}
+  .window-ne,.window-se{right:calc(50% - 430px)}
 }
 @media(max-width:760px){
   .window-nw,.window-sw{left:calc(50% - 230px)}
