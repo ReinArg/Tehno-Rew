@@ -145,6 +145,7 @@
         panelKicker.textContent = (point.dataset.point === "00" ? "CENTRAL NODE" : "MAP POINT") + " / " + point.dataset.point;
         panelTitle.textContent = point.dataset.title || "Без названия";
         panelDescription.textContent = point.dataset.description || "Для этой точки пока нет описания.";
+        document.getElementById("map-panel-code").textContent = "RECORD / " + point.dataset.point;
         panel.classList.add("is-visible");
         canvas.classList.add("has-open-panel");
         panel.setAttribute("aria-hidden", "false");
