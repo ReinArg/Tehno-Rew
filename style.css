@@ -635,3 +635,40 @@ a{color:inherit;text-decoration:none}
   line-height:1.55;
   letter-spacing:.3px;
 }
+
+
+/* Central point must mirror the regular right-side map labels (points 02 and 04) */
+.map-center-mark .center-projection{
+  left:auto !important;
+  right:23px !important;
+  top:-13px !important;
+  width:220px !important;
+  min-width:220px !important;
+  max-width:220px !important;
+  padding:10px 13px 11px !important;
+  border:0 !important;
+  border-right:1px solid rgba(226,197,135,.85) !important;
+  border-left:0 !important;
+  background:linear-gradient(270deg,rgba(18,19,19,.9),rgba(18,19,19,.58),transparent) !important;
+  text-align:right !important;
+  transform-origin:top right !important;
+  transform:scale(.58) translate(10px,5px) !important;
+  flex:initial !important;
+  border-radius:0 !important;
+}
+.map-center-mark .center-projection:before{
+  left:auto !important;
+  right:-1px !important;
+  width:1px !important;
+}
+.map-center-mark.is-active .center-projection{
+  opacity:1 !important;
+  visibility:visible !important;
+  transform:scale(.58) translate(0,0) !important;
+}
+.map-center-mark .center-projection .projection-kicker,
+.map-center-mark .center-projection strong,
+.map-center-mark .center-projection span:last-child{
+  width:auto !important;
+  text-align:right !important;
+}
