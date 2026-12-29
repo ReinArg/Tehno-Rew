@@ -80,9 +80,21 @@
       </div>
       <aside class="map-point-panel" id="map-point-panel" role="dialog" aria-modal="false" aria-labelledby="map-panel-title" aria-hidden="true">
         <button class="map-point-panel-close" id="map-panel-close" type="button" aria-label="Закрыть окно">×</button>
-        <span class="map-point-panel-kicker" id="map-panel-kicker">MAP POINT / 00</span>
-        <h2 id="map-panel-title">Центральный узел</h2>
-        <p id="map-panel-description">Главная точка и ключевые связи раздела.</p>
+        <div class="map-panel-avatar" aria-hidden="true">
+          <span class="map-panel-avatar-grid"></span>
+          <span class="map-panel-avatar-mark">N</span>
+          <span class="map-panel-avatar-caption">AVATAR / NODE</span>
+        </div>
+        <div class="map-panel-content">
+          <div class="map-panel-overline">
+            <span class="map-point-panel-kicker" id="map-panel-kicker">MAP POINT / 00</span>
+            <span class="map-panel-status"><i></i> ARCHIVE ENTRY</span>
+          </div>
+          <h2 id="map-panel-title">Центральный узел</h2>
+          <div class="map-panel-rule"><span></span></div>
+          <p id="map-panel-description">Главная точка и ключевые связи раздела.</p>
+          <div class="map-panel-footer"><span> NAVION DATABASE</span><span id="map-panel-code">RECORD / 00</span></div>
+        </div>
       </aside>
       <div class="map-zoom-caption" id="map-zoom-caption" aria-live="polite">
         <span>НАВЕДИТЕ КУРСОР НА УЗЕЛ</span>
