@@ -457,6 +457,25 @@ a{color:inherit;text-decoration:none}
 .map-canvas.has-open-panel .point-projection{opacity:0!important;visibility:hidden!important}
 
 
+/* Compact section items while preserving original typography */
+.inner-window-link{
+  width:min(100%,390px);
+  min-height:0;
+  height:auto;
+  justify-self:center;
+  padding:10px 12px;
+}
+.inner-window-link h2{
+  margin:0 0 4px;
+  font:normal 24px var(--serif);
+}
+.inner-window-link p{
+  margin:0;
+  font-size:12px;
+  line-height:1.6;
+}
+.inner-window-open{margin-top:8px;padding-top:8px}
+
 /* Restore the latest section and inner-window proportions */
 .content-grid{max-width:900px}
 .nav-window{
