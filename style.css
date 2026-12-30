@@ -515,3 +515,49 @@ a{color:inherit;text-decoration:none}
   .window-nw,.window-sw{left:calc(50% - 490px)}
   .window-ne,.window-se{right:calc(50% - 490px)}
 }
+
+/* Restore the latest point cards and page card proportions */
+.map-mapmark .point-projection{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  box-sizing:border-box;
+  width:220px;
+  min-width:220px;
+  max-width:220px;
+  min-height:0;
+  padding:10px 13px 11px;
+  border:0;
+  border-left:1px solid rgba(226,197,135,.85);
+  border-radius:0;
+  background:linear-gradient(90deg,rgba(18,19,19,.9),rgba(18,19,19,.58),transparent);
+  transform:scale(.58) translate(-10px,5px);
+  transform-origin:top left;
+}
+.map-mapmark .point-projection .projection-kicker{font-size:7px;letter-spacing:2px}
+.map-mapmark .point-projection strong{font:normal 17px var(--serif);line-height:1.25}
+.map-mapmark .point-projection span:last-child{font-size:9px;line-height:1.55}
+.map-mapmark.is-active .point-projection{transform:scale(.58) translate(0,0)}
+.map-mark-b .point-projection,.map-mark-d .point-projection{
+  border:0;
+  border-right:1px solid rgba(226,197,135,.85);
+  transform-origin:top right;
+  background:linear-gradient(270deg,rgba(18,19,19,.9),rgba(18,19,19,.58),transparent);
+}
+.map-mark-b.is-active .point-projection,.map-mark-d.is-active .point-projection{transform:scale(.58) translate(0,0)}
+.map-center-mark > .point-projection{
+  left:23px;right:auto;top:-13px;
+  border:0;border-left:1px solid rgba(226,197,135,.85);
+  text-align:left;transform-origin:top left;
+  background:linear-gradient(90deg,rgba(18,19,19,.9),rgba(18,19,19,.58),transparent);
+}
+.content-card{min-height:190px;padding:28px 30px}
+.map-page-shell{min-height:calc(100vh + 160px)}
+.map-page-head{padding-top:8px}
+@media(max-width:700px){
+  .map-mapmark .point-projection{width:185px;min-width:185px;max-width:185px}
+  .map-mapmark .point-projection strong{font-size:14px}
+  .content-card{min-height:160px;padding:22px 20px}
+  .map-page-shell{min-height:calc(100svh + 120px)}
+  .map-page-head{padding-top:6px}
+}
