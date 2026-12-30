@@ -537,3 +537,24 @@ a{color:inherit;text-decoration:none}
 .content-card{min-height:190px;padding:28px 30px}
 
 
+/* Final override: compact item cards without shrinking their typography.
+   Keep this after the general .content-card rules so they cannot restore
+   the old 190px minimum height or oversized padding. */
+.content-card.inner-window-link{
+  min-height:0;
+  height:auto;
+  padding:10px 12px;
+}
+.content-card.inner-window-link h2{
+  margin:0 0 4px;
+  font:normal 24px var(--serif);
+}
+.content-card.inner-window-link p{
+  margin:0;
+  font-size:12px;
+  line-height:1.6;
+}
+.content-card.inner-window-link .inner-window-open{
+  margin-top:8px;
+  padding-top:8px;
+}
